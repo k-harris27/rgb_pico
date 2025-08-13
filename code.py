@@ -50,19 +50,24 @@ consumer_control = ConsumerControl(usb_hid.devices)
 
 # Note that key 0 is reserved as the modifier
 
-# purple - numeric keypad
-layer_1 =     {4: Keycode.ZERO,
-               5: Keycode.ONE,
-               6: Keycode.FOUR,
-               7: Keycode.SEVEN,
-               8: Keycode.DELETE,
-               9: Keycode.TWO,
-               10: Keycode.FIVE,
-               11: Keycode.EIGHT,
-               12: Keycode.ENTER,
-               13: Keycode.THREE,
-               14: Keycode.SIX,
-               15: Keycode.NINE}
+# Prefer the pico at the top instead of the side. Put in physical marked number, outputs hardware key number.
+KEY_REMAP = [3,7,11,15,2,6,10,14,1,5,9,13,0,4,8,12]
+keys = [keys[i] for i in KEY_REMAP]
+
+# blender/numeric keypad
+layer_1 =     {1: Keycode.KEYPAD_SEVEN,
+               2: Keycode.KEYPAD_EIGHT,
+               3: Keycode.KEYPAD_NINE,
+               5: Keycode.KEYPAD_FOUR,
+               6: Keycode.KEYPAD_FIVE,
+               7: Keycode.KEYPAD_SIX,
+               9: Keycode.KEYPAD_ONE,
+               10: Keycode.KEYPAD_TWO,
+               11: Keycode.KEYPAD_THREE,
+               13: Keycode.KEYPAD_FORWARD_SLASH,
+               14: Keycode.KEYPAD_ZERO,
+               15: Keycode.KEYPAD_PERIOD,
+               }
 
 # blue - words
 layer_2 =     {7: "pack ",
@@ -107,7 +112,7 @@ modifier = keys[0]
 current_layer = 1
 
 # The colours for each layer
-colours = {1: (255, 0, 255),
+colours = {1: (100, 47, 0),
            2: (0, 255, 255),
            3: (255, 255, 0),
            4: (128, 128, 128)}
@@ -157,7 +162,7 @@ while True:
     if ((mode == 2) & keybow.none_pressed()):
         mode = 0
 
-    if modifier.held:
+    if modifier.pressed:
         # set to looking to change the keypad layer
         for layer in layers.keys():
             # If the modifier key is held, light up the layer selector keys
